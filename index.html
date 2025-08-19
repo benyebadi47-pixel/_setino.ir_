@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تست رنگ لباس روی آدم واقعی</title>
+<style>
+  body {
+    font-family: Tahoma, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    background: #f4f4f4;
+  }
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .avatar {
+    position: relative;
+    width: 300px;
+    height: 600px;
+    background: url('https://i.imgur.com/1H2R6hb.png') no-repeat center top; /* تصویر نمونه انسان واقعی */
+    background-size: contain;
+    margin-bottom: 20px;
+  }
+
+  .layer {
+    position: absolute;
+    background-size: cover;
+    pointer-events: none;
+    transition: background-color 0.3s;
+  }
+
+  .tshirt { top: 150px; left: 70px; width: 160px; height: 120px; background-color: rgba(255,0,0,0.5); }
+  .pants { top: 270px; left: 70px; width: 160px; height: 150px; background-color: rgba(0,0,255,0.5); }
+  .shoes { top: 420px; left: 80px; width: 140px; height: 40px; background-color: rgba(51,51,51,0.5); }
+  .hat { top: 100px; left: 110px; width: 80px; height: 50px; background-color: rgba(0,255,0,0.5); }
+
+  .controls { display: flex; flex-direction: column; align-items: center; }
+  .controls label { margin: 5px 0; }
+  input[type="color"] { width: 60px; height: 30px; border: none; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="avatar">
+    <div class="layer tshirt"></div>
+    <div class="layer pants"></div>
+    <div class="layer shoes"></div>
+    <div class="layer hat"></div>
+  </div>
+
+  <div class="controls">
+    <label>تیشرت: <input type="color" id="tshirtColor" value="#ff0000"></label>
+    <label>شلوار: <input type="color" id="pantsColor" value="#0000ff"></label>
+    <label>کفش: <input type="color" id="shoesColor" value="#333333"></label>
+    <label>کلاه: <input type="color" id="hatColor" value="#00ff00"></label>
+  </div>
+</div>
+
+<script>
+  const tshirt = document.querySelector('.tshirt');
+  const pants = document.querySelector('.pants');
+  const shoes = document.querySelector('.shoes');
+  const hat = document.querySelector('.hat');
+
+  document.getElementById('tshirtColor').addEventListener('input', e => {
+    tshirt.style.backgroundColor = e.target.value + '99';
+  });
+
+  document.getElementById('pantsColor').addEventListener('input', e => {
+    pants.style.backgroundColor = e.target.value + '99';
+  });
+
+  document.getElementById('shoesColor').addEventListener('input', e => {
+    shoes.style.backgroundColor = e.target.value + '99';
+  });
+
+  document.getElementById('hatColor').addEventListener('input', e => {
+    hat.style.backgroundColor = e.target.value + '99';
+  });
+</script>
+
+</body>
+</html>
